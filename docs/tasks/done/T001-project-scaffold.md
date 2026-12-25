@@ -1,6 +1,6 @@
 # T001: Project scaffold
 
-- **Status:** QA
+- **Status:** Done
 - **Date:** 2026-12-25
 
 ## What
@@ -9,7 +9,7 @@ Create the Next.js app in this repo, with linting and formatting, so later tasks
 
 ## Why
 
-The stack is set in [TDR T001](../engineering/tdr/T001-design-system.md): Next.js, React, Tailwind CSS v4 and shadcn/ui. The choices below were decided by Ahmad on 2026-12-25.
+The stack is set in [TDR T001](../../engineering/tdr/T001-design-system.md): Next.js, React, Tailwind CSS v4 and shadcn/ui. The choices below were decided by Ahmad on 2026-12-25.
 
 ## How
 
