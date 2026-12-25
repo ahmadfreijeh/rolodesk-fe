@@ -5,7 +5,7 @@ One file per task, numbered T001, T002 and so on. Each task solves one problem, 
 | Task | Title | Status | Depends on |
 |---|---|---|---|
 | [T001](done/T001-project-scaffold.md) | Project scaffold | Done | None |
-| [T002](T002-design-system-setup.md) | Design system setup | QA | FE T001 |
+| [T002](done/T002-design-system-setup.md) | Design system setup | Done | FE T001 |
 
 ## Adding a task
 
