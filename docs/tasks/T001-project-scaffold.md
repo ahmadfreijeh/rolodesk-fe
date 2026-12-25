@@ -33,7 +33,7 @@ The stack is set in [TDR T001](../engineering/tdr/T001-design-system.md): Next.j
 - [x] `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
 - [x] App code is under `src/app`, using the App Router and TypeScript.
 - [x] `package.json` has `"engines": { "node": ">=22 <23" }` and `.nvmrc` says `22`.
-- [ ] `package-lock.json` is committed. No other lock file exists.
+- [x] `package-lock.json` is committed. No other lock file exists.
 - [x] `docs/` and `.claude/` are unchanged.
 
 ## Open questions
