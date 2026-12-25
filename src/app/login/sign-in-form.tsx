@@ -1,17 +1,16 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { ErrorAlert } from "@/components/error-alert";
+import { useSignIn } from "@/components/session-gate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ApiError } from "@/lib/api-error";
 import { login } from "@/lib/auth-api";
-import { saveToken } from "@/lib/auth-token";
 
 const schema = z.object({
   email: z.email("Enter a valid email"),
@@ -21,12 +20,11 @@ const schema = z.object({
 type SignInValues = z.infer<typeof schema>;
 
 export function SignInForm() {
-  const router = useRouter();
+  const signIn = useSignIn();
   const [failure, setFailure] = useState<ApiError | null>(null);
   const {
     register,
     handleSubmit,
-    reset,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<SignInValues>({
@@ -50,16 +48,11 @@ export function SignInForm() {
   async function onValid(values: SignInValues) {
     setFailure(null);
     try {
-      const { token } = await login(values);
-      saveToken(token);
+      signIn(await login(values));
     } catch (error) {
       if (!(error instanceof ApiError)) throw error;
       showError(error);
-      return;
     }
-    // Next.js keeps this page alive in the background, so clear the password.
-    reset();
-    router.replace("/");
   }
 
   return (
