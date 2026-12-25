@@ -11,10 +11,11 @@ You need Node 22 (see `.nvmrc`) and npm.
 ```bash
 nvm use
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-The app runs at http://localhost:3000.
+The app runs at http://localhost:3001 and calls the backend at `NEXT_PUBLIC_API_URL` (http://localhost:3000 in `.env.example`).
 
 ## Scripts
 

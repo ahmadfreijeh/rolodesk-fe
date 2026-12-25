@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+// Checked here so the app fails at once when a variable is missing.
+import "@/lib/env";
 import "./globals.css";
 
 const inter = Inter({
