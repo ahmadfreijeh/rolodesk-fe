@@ -1,0 +1,14 @@
+# Tasks
+
+One file per task, numbered T001, T002 and so on. Each task solves one problem, and covers What, Why, How, Depends on, Done when and Open questions.
+
+| Task | Title | Status | Depends on |
+|---|---|---|---|
+| [T001](T001-project-scaffold.md) | Project scaffold | To do | None |
+| [T002](T002-design-system-setup.md) | Design system setup | To do | FE T001 |
+
+## Adding a task
+
+1. Use the next number, for example `T003-short-name.md`.
+2. Use the same sections as the others: What, Why, How, Depends on, Done when, Open questions.
+3. Add a row to the table above.
