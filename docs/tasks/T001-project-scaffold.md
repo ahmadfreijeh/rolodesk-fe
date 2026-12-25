@@ -1,6 +1,6 @@
 # T001: Project scaffold
 
-- **Status:** To do
+- **Status:** QA
 - **Date:** 2026-12-25
 
 ## What
@@ -18,7 +18,7 @@ The stack is set in [TDR T001](../engineering/tdr/T001-design-system.md): Next.j
 - Node version: match the backend, which pins `"node": ">=22 <23"`. Add the same `engines` field to `package.json` and a `.nvmrc` with `22`.
 - Linting: the Next.js ESLint config from `create-next-app`.
 - Formatting: Prettier, with `eslint-config-prettier` so the two don't clash. Add a `.prettierignore` for build output.
-- npm scripts: `dev`, `build`, `start`, `lint`, `typecheck` (`tsc --noEmit`), `format` (write) and `format:check`.
+- npm scripts: `dev`, `build`, `start`, `lint`, `typecheck` (`next typegen && tsc --noEmit`, so Next's generated route types such as `LayoutProps` exist on a fresh checkout; decided by Ahmad on 2026-12-25), `format` (write) and `format:check`.
 - Keep the existing `docs/`, `.claude/` and `.gitignore`. Merge any `.gitignore` lines `create-next-app` adds.
 - Out of scope: the design system (FE T002), tests (decided: not now), and the Axios API client.
 
@@ -28,13 +28,13 @@ The stack is set in [TDR T001](../engineering/tdr/T001-design-system.md): Next.j
 
 ## Done when
 
-- [ ] `npm install` then `npm run dev` starts the app with no errors.
-- [ ] `npm run build` succeeds.
-- [ ] `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
-- [ ] App code is under `src/app`, using the App Router and TypeScript.
-- [ ] `package.json` has `"engines": { "node": ">=22 <23" }` and `.nvmrc` says `22`.
+- [x] `npm install` then `npm run dev` starts the app with no errors.
+- [x] `npm run build` succeeds.
+- [x] `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
+- [x] App code is under `src/app`, using the App Router and TypeScript.
+- [x] `package.json` has `"engines": { "node": ">=22 <23" }` and `.nvmrc` says `22`.
 - [ ] `package-lock.json` is committed. No other lock file exists.
-- [ ] `docs/` and `.claude/` are unchanged.
+- [x] `docs/` and `.claude/` are unchanged.
 
 ## Open questions
 
