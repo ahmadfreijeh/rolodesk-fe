@@ -1,26 +1,160 @@
+/*
+ * Rolodesk design tokens (T001).
+ * Light mode only. Zinc grays, one blue accent (blue 600),
+ * green, amber and red for status only.
+ *
+ * Values are Tailwind v4 palette colours in OKLCH.
+ * Usage rules: see tokens.md, status.md and usage.md in this folder.
+ *
+ * When the Next.js app exists: run `shadcn init`, then replace the
+ * generated app globals.css with this file. Keep any extra @import
+ * lines shadcn adds (for example tw-animate-css).
+ */
+
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Corner radius. Buttons and inputs use rounded-md (6px). */
+  --radius: 0.5rem;
+
+  /* Surfaces and text */
+  --background: oklch(1 0 0); /* white */
+  --foreground: oklch(0.141 0.005 285.823); /* zinc 950 */
+  --card: oklch(1 0 0); /* white */
+  --card-foreground: oklch(0.141 0.005 285.823); /* zinc 950 */
+  --popover: oklch(1 0 0); /* white */
+  --popover-foreground: oklch(0.141 0.005 285.823); /* zinc 950 */
+  --muted: oklch(0.967 0.001 286.375); /* zinc 100 */
+  --muted-foreground: oklch(0.442 0.017 285.786); /* zinc 600 */
+  --subtle: oklch(0.985 0 0); /* zinc 50: page wash, table header */
+
+  /* The one accent: blue 600 */
+  --primary: oklch(0.546 0.245 262.881); /* blue 600 */
+  --primary-foreground: oklch(1 0 0); /* white */
+  --primary-hover: oklch(0.488 0.243 264.376); /* blue 700 */
+  --primary-subtle: oklch(
+    0.97 0.014 254.604
+  ); /* blue 50: selected row, active nav */
+
+  /* Neutral actions. shadcn calls hover gray "accent": it is NOT the blue. */
+  --secondary: oklch(0.967 0.001 286.375); /* zinc 100 */
+  --secondary-foreground: oklch(0.21 0.006 285.885); /* zinc 900 */
+  --accent: oklch(0.967 0.001 286.375); /* zinc 100 */
+  --accent-foreground: oklch(0.21 0.006 285.885); /* zinc 900 */
+
+  /* Lines and focus */
+  --border: oklch(0.92 0.004 286.32); /* zinc 200 */
+  --input: oklch(0.871 0.006 286.286); /* zinc 300 */
+  --ring: oklch(0.546 0.245 262.881); /* blue 600 */
+
+  /* Destructive actions (delete buttons): red 600 fill, white text */
+  --destructive: oklch(0.577 0.245 27.325); /* red 600 */
+  --destructive-foreground: oklch(1 0 0); /* white */
+
+  /* Status: text/icon colour, light background, border */
+  --neutral: oklch(0.37 0.013 285.805); /* zinc 700 */
+  --neutral-subtle: oklch(0.967 0.001 286.375); /* zinc 100 */
+  --neutral-border: oklch(0.92 0.004 286.32); /* zinc 200 */
+
+  --success: oklch(0.527 0.154 150.069); /* green 700 */
+  --success-subtle: oklch(0.982 0.018 155.826); /* green 50 */
+  --success-border: oklch(0.925 0.084 155.995); /* green 200 */
+
+  --warning: oklch(0.555 0.163 48.998); /* amber 700 */
+  --warning-subtle: oklch(0.987 0.022 95.277); /* amber 50 */
+  --warning-border: oklch(0.924 0.12 95.746); /* amber 200 */
+
+  --danger: oklch(0.505 0.213 27.518); /* red 700 */
+  --danger-subtle: oklch(0.971 0.013 17.38); /* red 50 */
+  --danger-border: oklch(0.885 0.062 18.334); /* red 200 */
+
+  /* Sidebar (shadcn sidebar component) */
+  --sidebar: oklch(0.985 0 0); /* zinc 50 */
+  --sidebar-foreground: oklch(0.141 0.005 285.823); /* zinc 950 */
+  --sidebar-primary: oklch(0.546 0.245 262.881); /* blue 600 */
+  --sidebar-primary-foreground: oklch(1 0 0); /* white */
+  --sidebar-accent: oklch(0.967 0.001 286.375); /* zinc 100 */
+  --sidebar-accent-foreground: oklch(0.21 0.006 285.885); /* zinc 900 */
+  --sidebar-border: oklch(0.92 0.004 286.32); /* zinc 200 */
+  --sidebar-ring: oklch(0.546 0.245 262.881); /* blue 600 */
 }
 
 @theme inline {
+  /* Font: Inter, loaded with next/font as the CSS variable --font-inter */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius: sm 4px, md 6px, lg 8px, xl 12px */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Compact sizes: h-control, h-control-sm, h-control-lg, h-row */
+  --spacing-control-sm: 1.75rem; /* 28px */
+  --spacing-control: 2rem; /* 32px: buttons, inputs, selects */
+  --spacing-control-lg: 2.25rem; /* 36px */
+  --spacing-row: 2.25rem; /* 36px: table rows */
+
+  /* Colours as Tailwind utilities, e.g. bg-primary, text-success */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-subtle: var(--primary-subtle);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-neutral: var(--neutral);
+  --color-neutral-subtle: var(--neutral-subtle);
+  --color-neutral-border: var(--neutral-border);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-border: var(--warning-border);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-border: var(--danger-border);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground font-sans text-sm antialiased;
+  }
 }
