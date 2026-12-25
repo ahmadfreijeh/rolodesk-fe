@@ -10,10 +10,11 @@ One file per task, numbered T001, T002 and so on. Each task solves one problem, 
 | [T004](done/T004-sign-in-page.md) | Sign-in page | Done | Backend TASK-008, FE T002, FE T003 |
 | [T005](done/T005-require-sign-in.md) | Require sign-in | Done | Backend TASK-009, FE T003, FE T004 |
 | [T006](done/T006-empty-page-routes.md) | Empty page routes | Done | FE T005 |
+| [T007](T007-sidebar.md) | Sidebar | To do | FE T005, FE T006 |
 
 ## Adding a task
 
-1. Use the next number, for example `T007-short-name.md`.
+1. Use the next number, for example `T008-short-name.md`.
 2. Use the same sections as the others: What, Why, How, Depends on, Done when, Open questions.
 3. Add a row to the table above.
 
