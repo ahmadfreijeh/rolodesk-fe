@@ -1,6 +1,6 @@
 # T002: Design system setup
 
-- **Status:** To do
+- **Status:** QA
 - **Date:** 2026-12-25
 
 ## What
@@ -14,7 +14,7 @@ The design system is set in [TDR T001](../engineering/tdr/T001-design-system.md)
 ## How
 
 - Follow the setup steps in [usage.md](../engineering/design-system/usage.md#setup):
-  1. Run `shadcn init`.
+  1. Run `shadcn init` with the **Radix** component library and the **Nova** preset. Decided by Ahmad on 2026-12-25.
   2. Replace the app's `globals.css` with [docs/engineering/design-system/globals.css](../engineering/design-system/globals.css). Keep any extra `@import` lines shadcn added, such as `tw-animate-css`.
   3. Load Inter in the root layout with `next/font/google`, as the variable `--font-inter`, and add its `variable` class to `<html>`.
 - Remove the `create-next-app` demo content and the Geist font.
@@ -32,14 +32,14 @@ The design system is set in [TDR T001](../engineering/tdr/T001-design-system.md)
 
 ## Done when
 
-- [ ] `components.json` exists from `shadcn init`.
-- [ ] The app's `globals.css` matches the design-system file, plus only the extra `@import` lines shadcn added.
+- [x] `components.json` exists from `shadcn init`.
+- [x] The app's `globals.css` matches the design-system file, plus only the extra `@import` lines shadcn added.
 - [ ] Inter is loaded with `next/font/google` as `--font-inter`, and the page text renders in Inter.
-- [ ] No Geist font or `create-next-app` demo content is left.
-- [ ] The Button uses `h-control`, `h-control-sm` and `h-control-lg` for its sizes.
+- [x] No Geist font or `create-next-app` demo content is left.
+- [x] The Button uses `h-control`, `h-control-sm` and `h-control-lg` for its sizes.
 - [ ] The home page shows the title, a blue primary button and the four labelled status badges.
-- [ ] No palette colour classes and no `dark:` classes in `src/`.
-- [ ] `npm run build`, `npm run lint` and `npm run format:check` pass.
+- [x] No palette colour classes and no `dark:` classes in `src/`.
+- [x] `npm run build`, `npm run lint` and `npm run format:check` pass.
 
 ## Open questions
 
