@@ -48,6 +48,7 @@ Details are in [usage.md](docs/engineering/design-system/usage.md) and [status.m
 ## Working on tasks
 
 - Plan with `/plan-task`, build with `/implement-task`. The skills are in `.claude/skills/`.
+- Task files live in `docs/tasks/` until their QA passes. Only when the user says QA passed, set the task to Done and move it to `docs/tasks/done/` (steps in the implement-task skill).
 - A task file is the contract: build what it says and nothing more. If something isn't covered, ask. Don't guess.
 - IDs repeat across folders (tasks T001, TDRs T001, backend tasks), so always say which one: "FE T002", "TDR T001", "Backend T004".
 - Use only endpoints and fields that are written down in the backend docs. Never invent one.

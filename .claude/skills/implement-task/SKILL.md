@@ -1,6 +1,6 @@
 ---
 name: implement-task
-description: Build one frontend task from docs/tasks/ (written by plan-task). First asks which task and whether to use a new branch (and its prefix and base) or the current one. Starts only when the task's Open questions say None, every dependency is Done and git is clean, marks it In Progress, builds bottom-up (types, API, hooks, components, page), runs npm run lint and npm run typecheck until clean, ticks the Done when items it verified, and marks it QA.
+description: Build one frontend task from docs/tasks/ (written by plan-task). First asks which task and whether to use a new branch (and its prefix and base) or the current one. Starts only when the task's Open questions say None, every dependency is Done and git is clean, marks it In Progress, builds bottom-up (types, API, hooks, components, page), runs npm run lint and npm run typecheck until clean, ticks the Done when items it verified, and marks it QA. When the user later says QA passed, marks it Done and moves it to docs/tasks/done/.
 disable-model-invocation: true
 ---
 
@@ -14,7 +14,7 @@ The task file is the contract. It was written with every question answered, so b
 
 | What | Path (from the frontend repo root) |
 |---|---|
-| Frontend tasks | `docs/tasks/TXXX-*.md` and the index `docs/tasks/README.md` |
+| Frontend tasks | `docs/tasks/TXXX-*.md` (To do, In Progress, QA), `docs/tasks/done/TXXX-*.md` (Done), and the index `docs/tasks/README.md` |
 | Design system | `docs/engineering/design-system/` (read `usage.md` and `status.md` before building UI) |
 | Frontend decisions | `docs/engineering/tdr/` |
 | Backend tasks | `../../Backend/node/rolodesk-backend/docs/tasks/` |
@@ -46,7 +46,7 @@ Check all of these. If any fails, **stop, change nothing**, and tell the user wh
 1. **Status is To do.** If it's In Progress, ask the user whether to carry on from where it was left. If it's QA or Done, it's already built: stop.
 2. **Open questions says None.** If it lists anything, show the user the questions. They need answers in the task file first.
 3. **Every dependency is Done.** Read each item under Depends on:
-   - **FE tasks:** check the `Status` line in `docs/tasks/`.
+   - **FE tasks:** check the `Status` line of the task file. Look in `docs/tasks/` and `docs/tasks/done/`.
    - **Backend tasks:** check the `Status` line in the backend tasks folder. QA isn't enough here. The backend work must be Done, so the endpoints won't change under the frontend.
    - **None (UI only):** nothing to check.
 
@@ -62,7 +62,7 @@ If any git command fails, stop and show the error.
 
 ### 4. Mark it In Progress
 
-Set `Status: In Progress` in the task file and in its row in `docs/tasks/README.md`.
+Set `Status: In Progress` in the task file and in its row in `docs/tasks/README.md`. The file stays in `docs/tasks/`.
 
 ### 5. Build bottom-up
 
@@ -101,7 +101,7 @@ Tick each `Done when` item you verified yourself, for example by reading the cod
 
 ### 8. Mark it QA
 
-Set `Status: QA` in the task file and in its row in `docs/tasks/README.md`.
+Set `Status: QA` in the task file and in its row in `docs/tasks/README.md`. The file stays in `docs/tasks/`: only the user decides when QA has passed.
 
 ### 9. Report
 
@@ -112,5 +112,16 @@ Tell the user, in a few short bullets:
 - that lint and typecheck pass
 - which Done when items are still unticked, and what to check for each in QA
 - anything outside the task that you noticed but didn't change
+- that you'll move it to Done when they say QA passed
 
 Don't commit. The user commits when they're ready.
+
+## When the user says QA passed
+
+Only when the user says so. Don't decide QA passed yourself, even if every Done when item is ticked.
+
+1. Set `Status: Done` in the task file.
+2. Move it with `git mv docs/tasks/TXXX-short-name.md docs/tasks/done/` (plain `mv` if the file isn't tracked yet). Create `done/` if it doesn't exist.
+3. In `docs/tasks/README.md`, set the row's status to Done and change its link to `done/TXXX-short-name.md`.
+4. Fix any other links to the moved file, for example in other tasks. Links from inside the moved file that go up the tree (`../engineering/...`) need one more `../`.
+5. Tell the user the task is Done and which tasks it unblocks. Don't commit unless they ask.

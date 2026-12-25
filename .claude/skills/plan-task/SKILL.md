@@ -15,7 +15,7 @@ The user wants **zero assumptions**. Every fact in a task comes from the docs, t
 | What | Path (from the frontend repo root) |
 |---|---|
 | Frontend docs | `docs/` (design system in `docs/engineering/design-system/`, decisions in `docs/engineering/tdr/`, and `docs/engineering/architecture.md` once it exists) |
-| Frontend tasks | `docs/tasks/` and its index `docs/tasks/README.md` |
+| Frontend tasks | `docs/tasks/` (To do, In Progress, QA), `docs/tasks/done/` (Done), and the index `docs/tasks/README.md` |
 | Backend repo | `../../Backend/node/rolodesk-backend/` |
 | Backend tasks | `../../Backend/node/rolodesk-backend/docs/tasks/` |
 | Backend API file | In the backend's `docs/`. It doesn't exist yet. See step 3 |
@@ -26,11 +26,11 @@ Task IDs (T001) look like the TDR IDs (also T001). The folder tells them apart. 
 
 ### 1. Read the frontend docs
 
-Read `docs/README.md`, everything under `docs/engineering/`, `docs/tasks/README.md` and the existing tasks. This tells you:
+Read `docs/README.md`, everything under `docs/engineering/`, `docs/tasks/README.md` and the existing tasks, in both `docs/tasks/` and `docs/tasks/done/`. This tells you:
 
 - how the frontend is built, and which design rules the UI must follow
 - whether a task for this already exists (if it does, tell the user and stop, rather than writing a duplicate)
-- the next free task number
+- the next free task number, counting tasks in `done/` too
 
 ### 2. Decide whether the work needs the backend
 
@@ -109,7 +109,7 @@ None
 
 `Open questions` is always **None** when the file is written, because step 5 answered everything. The implement-task skill starts only when it says None, and adds any new question it finds while building.
 
-Status values: **To do**, **In Progress**, **QA**, **Done**. New tasks start at To do.
+Status values: **To do**, **In Progress**, **QA**, **Done**. New tasks start at To do, in `docs/tasks/`. A task moves to `docs/tasks/done/` only when the user says its QA passed (the implement-task skill does the move).
 
 ### 7. Update the index
 
@@ -129,6 +129,8 @@ One file per task, numbered T001, T002 and so on. Each task solves one problem, 
 1. Use the next number, for example `T002-short-name.md`.
 2. Use the same sections as the others: What, Why, How, Depends on, Done when, Open questions.
 3. Add a row to the table above.
+
+When a task's QA passes, it's set to Done and moved to [done/](done/), and its link in the table points there.
 ```
 
 ### 8. Report
