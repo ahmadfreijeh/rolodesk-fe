@@ -1,6 +1,6 @@
 # T003: API client
 
-- **Status:** To do
+- **Status:** Done
 - **Date:** 2026-12-26
 
 ## What
@@ -27,18 +27,18 @@ The sign-in page (FE T004) and every screen after it call the backend. Backend T
 
 ## Depends on
 
-- Backend TASK-008: Sign-in (QA)
+- Backend TASK-008: Sign-in (Done)
 - FE T001: Project scaffold
 
 ## Done when
 
-- [ ] `npm run dev` starts the app on port 3001.
-- [ ] `.env.example` is committed and lists `NEXT_PUBLIC_API_URL`. `.env.local` is still ignored by git.
-- [ ] Without `NEXT_PUBLIC_API_URL`, the app fails with an error that names it.
-- [ ] A call from the browser to the running backend's `GET /health` returns `{ "status": "ok" }` with no CORS error.
-- [ ] With a stored token, calls carry `Authorization: Bearer <token>`. Without one, the header isn't sent.
-- [ ] A backend error gives its code, message, request ID and any issues. A stopped backend gives "Can't reach the server. Try again."
-- [ ] `npm run build`, `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
+- [x] `npm run dev` starts the app on port 3001.
+- [x] `.env.example` is committed and lists `NEXT_PUBLIC_API_URL`. `.env.local` is still ignored by git.
+- [x] Without `NEXT_PUBLIC_API_URL`, the app fails with an error that names it.
+- [x] A call from the browser to the running backend's `GET /health` returns `{ "status": "ok" }` with no CORS error.
+- [x] With a stored token, calls carry `Authorization: Bearer <token>`. Without one, the header isn't sent.
+- [x] A backend error gives its code, message, request ID and any issues. A stopped backend gives "Can't reach the server. Try again."
+- [x] `npm run build`, `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
 
 ## Open questions
 
