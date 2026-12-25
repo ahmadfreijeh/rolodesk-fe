@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { onSignedOut } from "@/lib/api-client";
 import { ApiError } from "@/lib/api-error";
 import { getMe, type AuthUser, type LoginResult } from "@/lib/auth-api";
-import { getToken, saveToken } from "@/lib/auth-token";
+import { clearToken, getToken, saveToken } from "@/lib/auth-token";
 import { returnPath, SIGN_IN_PATH, signInUrl } from "@/lib/return-path";
 
 type Session =
@@ -26,6 +26,7 @@ type Session =
 type SessionContextValue = {
   user: AuthUser | null;
   signIn: (result: LoginResult) => void;
+  signOut: () => void;
 };
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -46,6 +47,11 @@ export function useUser(): AuthUser {
 /** Starts a session from a successful sign-in. */
 export function useSignIn(): SessionContextValue["signIn"] {
   return useSessionContext().signIn;
+}
+
+/** Signs out in this browser only. The backend isn't told (Backend TASK-010). */
+export function useSignOut(): SessionContextValue["signOut"] {
+  return useSessionContext().signOut;
 }
 
 async function checkSession(): Promise<Session> {
@@ -102,6 +108,11 @@ export function SessionGate({ children }: { children: ReactNode }) {
     });
   }
 
+  function signOut() {
+    clearToken();
+    setSession({ status: "signedOut" });
+  }
+
   if (session.status === "failed") {
     return (
       <main className="flex flex-col items-start gap-4 p-6">
@@ -122,5 +133,9 @@ export function SessionGate({ children }: { children: ReactNode }) {
   if (!canShowPage) return null;
 
   const user = session.status === "signedIn" ? session.user : null;
-  return <SessionContext value={{ user, signIn }}>{children}</SessionContext>;
+  return (
+    <SessionContext value={{ user, signIn, signOut }}>
+      {children}
+    </SessionContext>
+  );
 }
