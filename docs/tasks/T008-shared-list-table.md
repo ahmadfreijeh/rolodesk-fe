@@ -1,6 +1,6 @@
 # T008: Shared list table
 
-- **Status:** To do
+- **Status:** QA
 - **Date:** 2026-12-26
 
 ## What
@@ -18,7 +18,7 @@ Every list endpoint is paged the same way, `{ items, page, pageSize, total }` (b
 - **Props (the basics):**
   - `fetchPage(query)`: returns `{ items, page, pageSize, total }`. Called through the API client (FE T003).
   - `columns`: each with a header, a cell render function and an alignment (left or right).
-  - `filters` (optional): each with a URL key and a kind: `text` (Input with a placeholder) or `select` (options plus an "all" label). The table renders them in a toolbar above the rows.
+  - `filters` (optional): each with a URL key and a kind: `text` (Input with a placeholder) or `select` (options plus an "all" label). The table renders them in a toolbar above the rows. Select filters use **shadcn Select**, added in this task with the `h-control` height change (decided by Ahmad on 2026-12-26).
   - Empty copy: one message for "no rows" and one for "no rows match these filters".
 - **Fetching:** plain Axios through the fetch function. When the query changes, the previous request is cancelled. While the next page loads, the old rows stay on screen.
 - **Debounce:** text filters wait **300 ms** after typing stops before fetching. Select filters fetch straight away.
@@ -39,14 +39,14 @@ Every list endpoint is paged the same way, `{ items, page, pageSize, total }` (b
 
 ## Done when
 
-- [ ] The component takes a fetch function, columns and filters, and renders the rows from `items`.
+- [x] The component takes a fetch function, columns and filters, and renders the rows from `items`.
 - [ ] Previous and Next page through the list, show "1–20 of N", and are disabled on the first and last page.
 - [ ] Typing in a text filter fetches once, 300 ms after typing stops, and older requests are cancelled.
 - [ ] Page and filters are in the URL. Reloading keeps them. Changing a filter resets to page 1.
 - [ ] Loading, empty, no-match (with "Clear filters") and error states show as described.
-- [ ] Table rows use `h-row` and the header uses `bg-subtle`.
-- [ ] No palette colours, `dark:` classes or `any`.
-- [ ] `npm run build`, `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
+- [x] Table rows use `h-row` and the header uses `bg-subtle`.
+- [x] No palette colours, `dark:` classes or `any`.
+- [x] `npm run build`, `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
 
 ## Open questions
 
