@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import "@/lib/env";
 import { AppShell } from "@/components/app-shell";
 import { SessionGate } from "@/components/session-gate";
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <AppShell>{children}</AppShell>
           </SessionGate>
         </Suspense>
+        <Toaster />
       </body>
     </html>
   );

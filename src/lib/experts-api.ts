@@ -65,3 +65,51 @@ export async function listSectors(signal?: AbortSignal): Promise<Sector[]> {
   });
   return data.items;
 }
+
+export type Expert = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  country: string;
+  bio: string;
+  hourlyRate: number;
+  /** ISO 4217 code, such as EUR. */
+  currency: string;
+  sectors: Sector[];
+  /** Roles that aren't deleted, newest start date first. */
+  employments: Employment[];
+  compliance: Compliance;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type RecordComplianceInput = {
+  /** YYYY-MM-DD, today or earlier in UTC. */
+  termsSignedAt: string;
+  conflictCheckPassed: boolean;
+};
+
+/** `GET /experts/{id}`. */
+export async function getExpert(
+  id: string,
+  signal?: AbortSignal,
+): Promise<Expert> {
+  const { data } = await apiClient.get<Expert>(
+    `/experts/${encodeURIComponent(id)}`,
+    { signal },
+  );
+  return data;
+}
+
+/** `PUT /experts/{id}/compliance`. CO only. Returns the updated expert. */
+export async function recordCompliance(
+  id: string,
+  input: RecordComplianceInput,
+): Promise<Expert> {
+  const { data } = await apiClient.put<Expert>(
+    `/experts/${encodeURIComponent(id)}/compliance`,
+    input,
+  );
+  return data;
+}

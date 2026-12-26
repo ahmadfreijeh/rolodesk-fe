@@ -1,6 +1,6 @@
 # T010: Expert details and record compliance
 
-- **Status:** To do
+- **Status:** QA
 - **Date:** 2026-12-26
 
 ## What
@@ -48,8 +48,8 @@ RAs, PMs and COs view experts, and everyone who can see an expert sees the compl
 ## Done when
 
 - [ ] `/experts/[id]` shows the name as the title and the four sections in order.
-- [ ] A rate of 300 EUR shows "300.00 EUR", and 1500 JPY shows "1500 JPY".
-- [ ] A role with no end date shows "Current", and dates read like "15 Jan 2026".
+- [x] A rate of 300 EUR shows "300.00 EUR", and 1500 JPY shows "1500 JPY".
+- [x] A role with no end date shows "Current", and dates read like "15 Jan 2026".
 - [ ] An expert with nothing recorded shows the red "Not complete" badge and "Not recorded" for both fields.
 - [ ] An unknown or invalid id shows "Expert not found." with a link to Experts.
 - [ ] As Admin, the page shows the 403 message in the red alert with the request ID.
@@ -57,7 +57,7 @@ RAs, PMs and COs view experts, and everyone who can see an expert sees the compl
 - [ ] The dialog opens filled in with the current values, or empty when nothing is recorded. The date input won't take a day after today (UTC), and both fields are required.
 - [ ] Saving today's date with "Passed" closes the dialog and shows the green "Complete" badge and the toast "Compliance recorded." Saving "Not passed" shows the red "Not complete" badge.
 - [ ] A server `ValidationError` shows under its field. Other errors show the red alert with the request ID.
-- [ ] `npm run build`, `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
+- [x] `npm run build`, `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
 
 ## Open questions
 
