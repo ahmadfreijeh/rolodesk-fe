@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/experts", label: "Experts" },
-  { href: "/clients", label: "Clients" },
   { href: "/projects", label: "Projects" },
 ] as const;
 
