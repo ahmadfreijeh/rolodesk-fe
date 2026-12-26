@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { Suspense } from "react";
 // Checked here so the app fails at once when a variable is missing.
 import "@/lib/env";
+import { AppShell } from "@/components/app-shell";
 import { SessionGate } from "@/components/session-gate";
 import "./globals.css";
 
@@ -20,7 +21,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={inter.variable}>
       <body>
         <Suspense fallback={null}>
-          <SessionGate>{children}</SessionGate>
+          <SessionGate>
+            <AppShell>{children}</AppShell>
+          </SessionGate>
         </Suspense>
       </body>
     </html>
