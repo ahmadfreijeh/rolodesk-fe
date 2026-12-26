@@ -9,8 +9,8 @@ import { useSignIn } from "@/components/session-gate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ApiError } from "@/lib/api-error";
-import { login } from "@/lib/auth-api";
+import { ApiError } from "@/api/api-error";
+import { login } from "@/api/auth-api";
 
 const schema = z.object({
   email: z.email("Enter a valid email"),

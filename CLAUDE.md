@@ -6,7 +6,11 @@ The frontend for Rolodesk, a CRM used by internal staff all day, mostly through 
 
 ## Stack
 
-- Next.js 16 (App Router), React, TypeScript. App code lives in `src/` (`src/app`, `src/components`, `src/lib`).
+- Next.js 16 (App Router), React, TypeScript. App code lives in `src/`:
+  - `src/app`: routes and pages. `src/components`: UI pieces.
+  - `src/api`: the Axios client, the API error type, and one file of endpoint calls and types per area (`experts-api.ts`).
+  - `src/hooks/api`: hooks that load data through `src/api`. Other hooks go in `src/hooks`.
+  - `src/lib`: helpers that don't call the API (formatting, paging types, env, token).
 - Tailwind CSS v4 and shadcn/ui. Axios for API calls.
 - npm only (`package-lock.json`). Node 22 (`.nvmrc`, `engines: >=22 <23`), the same as the backend.
 
