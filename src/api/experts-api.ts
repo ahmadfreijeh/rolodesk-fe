@@ -1,5 +1,5 @@
 import { apiClient } from "./api-client";
-import type { ListQuery, Paged } from "./paging";
+import type { ListQuery, Paged } from "@/lib/paging";
 
 // Shapes from the backend API file (openapi.json).
 

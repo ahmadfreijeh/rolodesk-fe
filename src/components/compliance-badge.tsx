@@ -1,6 +1,6 @@
 import { StatusBadge } from "@/components/status-badge";
 import { isExpiringSoon } from "@/lib/compliance";
-import type { Compliance } from "@/lib/experts-api";
+import type { Compliance } from "@/api/experts-api";
 
 /**
  * Complete is green, Not complete is red, and Expiring soon is amber, shown

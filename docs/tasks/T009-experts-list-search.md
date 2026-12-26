@@ -17,7 +17,7 @@ RAs, PMs and COs view experts, and search them by name, by current or past emplo
   - `GET /experts?name&company&sector&page&pageSize` (Backend TASK-016). Response `{ items: ExpertListItem[], page, pageSize, total }`, sorted by name A to Z. `name` and `company` are partial, any case. `sector` is a sector **slug**. Filters combine. An unknown slug returns an empty list. Errors: 400, 401, 403 (`Forbidden`, e.g. Admin), 500.
     - `ExpertListItem`: `id`, `name`, `country`, `sectors` (`{ id, name, slug }`), `currentRoles` (`Employment`: `company.name`, `jobTitle`, ...), `compliance` (`{ termsSignedAt, conflictCheckPassed, status }`).
   - `GET /sectors` (Backend TASK-013): `{ items: [{ id, name, slug }] }`, not paged, A to Z. Errors: 401, 403, 500.
-- Put the expert API calls and types in `src/lib/`, next to `auth-api.ts`.
+- Put the expert API calls and types in `src/api/`, next to `auth-api.ts` (moved from `src/lib/` by Ahmad's decision on 2026-12-26).
 - Page title "Experts" stays (FE T006).
 - **Columns:**
   - **Name:** link to `/experts/[id]`, styled as a link ([usage.md](../engineering/design-system/usage.md#text)).

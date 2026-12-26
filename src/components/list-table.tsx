@@ -21,7 +21,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useDebouncedCallback } from "@/hooks/use-debounced-callback";
-import { usePagedList } from "@/hooks/use-paged-list";
+import { usePagedList } from "@/hooks/api/use-paged-list";
 import type { FetchPage, ListQuery } from "@/lib/paging";
 import { cn } from "@/lib/utils";
 

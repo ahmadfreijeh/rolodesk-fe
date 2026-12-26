@@ -10,9 +10,9 @@ import {
 } from "react";
 import { ErrorAlert } from "@/components/error-alert";
 import { Button } from "@/components/ui/button";
-import { onSignedOut } from "@/lib/api-client";
-import { ApiError } from "@/lib/api-error";
-import { getMe, type AuthUser, type LoginResult } from "@/lib/auth-api";
+import { onSignedOut } from "@/api/api-client";
+import { ApiError } from "@/api/api-error";
+import { getMe, type AuthUser, type LoginResult } from "@/api/auth-api";
 import { clearToken, getToken, saveToken } from "@/lib/auth-token";
 import { returnPath, SIGN_IN_PATH, signInUrl } from "@/lib/return-path";
 

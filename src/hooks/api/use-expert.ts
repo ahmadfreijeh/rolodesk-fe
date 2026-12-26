@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { ApiError, toApiError } from "@/lib/api-error";
-import { getExpert, type Expert } from "@/lib/experts-api";
+import { ApiError, toApiError } from "@/api/api-error";
+import { getExpert, type Expert } from "@/api/experts-api";
 
 type Result =
   | { id: string; expert: Expert; error?: undefined }

@@ -1,7 +1,7 @@
 import axios, { isAxiosError, type InternalAxiosRequestConfig } from "axios";
 import { toApiError } from "./api-error";
-import { clearToken, getToken } from "./auth-token";
-import { env } from "./env";
+import { clearToken, getToken } from "@/lib/auth-token";
+import { env } from "@/lib/env";
 
 // A 401 here means a wrong email or password, not a bad token.
 export const LOGIN_PATH = "/auth/login";

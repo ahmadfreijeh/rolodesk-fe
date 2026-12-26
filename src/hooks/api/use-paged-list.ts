@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useState } from "react";
-import { ApiError, toApiError } from "@/lib/api-error";
+import { ApiError, toApiError } from "@/api/api-error";
 import type { FetchPage, ListQuery, Paged } from "@/lib/paging";
 
 type Result<T> =

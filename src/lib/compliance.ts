@@ -1,4 +1,4 @@
-import type { Compliance } from "./experts-api";
+import type { Compliance } from "@/api/experts-api";
 import { todayUtc } from "./format";
 
 // Expiring soon (PRD 05): complete today, but expires within the next 30 days.

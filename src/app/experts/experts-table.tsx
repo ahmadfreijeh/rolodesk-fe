@@ -8,8 +8,8 @@ import {
   type ListColumn,
   type ListFilter,
 } from "@/components/list-table";
-import { useSectors } from "@/hooks/use-sectors";
-import { listExperts, type ExpertListItem } from "@/lib/experts-api";
+import { useSectors } from "@/hooks/api/use-sectors";
+import { listExperts, type ExpertListItem } from "@/api/experts-api";
 
 const COLUMNS: ListColumn<ExpertListItem>[] = [
   {

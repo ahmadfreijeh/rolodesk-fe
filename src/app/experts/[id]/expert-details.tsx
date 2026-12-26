@@ -13,8 +13,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useExpert } from "@/hooks/use-expert";
-import type { Expert } from "@/lib/experts-api";
+import { useExpert } from "@/hooks/api/use-expert";
+import type { Expert } from "@/api/experts-api";
 import { formatDate, formatMoney } from "@/lib/format";
 import { RecordComplianceDialog } from "./record-compliance-dialog";
 

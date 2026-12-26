@@ -18,8 +18,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { ApiError } from "@/lib/api-error";
-import { recordCompliance, type Expert } from "@/lib/experts-api";
+import { ApiError } from "@/api/api-error";
+import { recordCompliance, type Expert } from "@/api/experts-api";
 import { todayUtc } from "@/lib/format";
 
 const schema = z.object({

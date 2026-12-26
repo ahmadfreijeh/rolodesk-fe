@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { ApiError, toApiError } from "@/lib/api-error";
-import { listSectors, type Sector } from "@/lib/experts-api";
+import { ApiError, toApiError } from "@/api/api-error";
+import { listSectors, type Sector } from "@/api/experts-api";
 
 type SectorsState = {
   sectors: Sector[];
