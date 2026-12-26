@@ -1,6 +1,6 @@
 # T012: Project page
 
-- **Status:** To do
+- **Status:** QA
 - **Date:** 2026-12-26
 
 ## What
@@ -49,18 +49,18 @@ A project holds the client account and main contact, the brief, the restricted c
 
 ## Done when
 
-- [ ] `/projects/[id]` shows the client name as the page title, with the four tabs below.
-- [ ] Overview shows the brief, client and type, main contact, owner, status badge and restricted companies, or "None" when there are none.
-- [ ] A budget of 10 with 1.25 used shows Used "1.25", Budget "10" and Left "8.75".
-- [ ] A budget of 1 with 1.25 used shows Left "-0.25" and the red "Over budget" badge, on Overview and Budget.
-- [ ] The Pipeline tab lists every entry with the five columns, in the order added. Clicking an expert opens `/experts/[id]`.
-- [ ] Completed shows a green stage badge, Rejected red, every other stage gray, always with the stage name.
-- [ ] A rejected expert shows the reason. Last moved reads like "26 Dec 2026, 13:00" in the user's time zone.
-- [ ] A project with no experts shows "No experts on this project yet."
-- [ ] An unknown or invalid id shows "Project not found." with a link to Projects.
+- [x] `/projects/[id]` shows the client name as the page title, with the four tabs below.
+- [x] Overview shows the brief, client and type, main contact, owner, status badge and restricted companies, or "None" when there are none.
+- [x] A budget of 10 with 1.25 used shows Used "1.25", Budget "10" and Left "8.75".
+- [x] A budget of 1 with 1.25 used shows Left "-0.25" and the red "Over budget" badge, on Overview and Budget.
+- [x] The Pipeline tab lists every entry with the five columns, in the order added. Clicking an expert opens `/experts/[id]`.
+- [x] Completed shows a green stage badge, Rejected red, every other stage gray, always with the stage name.
+- [x] A rejected expert shows the reason. Last moved reads like "26 Dec 2026, 13:00" in the user's time zone.
+- [x] A project with no experts shows "No experts on this project yet."
+- [x] An unknown or invalid id shows "Project not found." with a link to Projects.
 - [ ] As Admin, the page shows the 403 message in the red alert with the request ID.
-- [ ] No palette colours, `dark:` classes or `any`.
-- [ ] `npm run build`, `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
+- [x] No palette colours, `dark:` classes or `any`.
+- [x] `npm run build`, `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
 
 ## Open questions
 
