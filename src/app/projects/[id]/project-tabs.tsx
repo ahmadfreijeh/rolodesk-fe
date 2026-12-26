@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -10,14 +11,19 @@ const TABS = [
   { value: "budget", label: "Budget" },
 ] as const;
 
-type TabValue = (typeof TABS)[number]["value"];
+export type TabValue = (typeof TABS)[number]["value"];
 
 function isTab(value: string | null): value is TabValue {
   return TABS.some((tab) => tab.value === value);
 }
 
+type ProjectTabsProps = {
+  /** What each tab shows under its heading. A tab left out shows only its heading. */
+  panels: Partial<Record<TabValue, ReactNode>>;
+};
+
 /** The project's sections, kept in step with `?tab=`. */
-export function ProjectTabs() {
+export function ProjectTabs({ panels }: ProjectTabsProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -41,8 +47,13 @@ export function ProjectTabs() {
         ))}
       </TabsList>
       {TABS.map(({ value, label }) => (
-        <TabsContent key={value} value={value} className="pt-4">
+        <TabsContent
+          key={value}
+          value={value}
+          className="flex flex-col gap-4 pt-4"
+        >
           <h2 className="text-base font-semibold">{label}</h2>
+          {panels[value]}
         </TabsContent>
       ))}
     </Tabs>
