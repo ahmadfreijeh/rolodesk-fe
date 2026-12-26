@@ -1,6 +1,6 @@
 # T009: Experts list and search
 
-- **Status:** To do
+- **Status:** QA
 - **Date:** 2026-12-26
 
 ## What
@@ -28,7 +28,7 @@ RAs, PMs and COs view experts, and search them by name, by current or past emplo
 - **Filters,** using the shared table's filters (FE T008), so the 300 ms debounce, URL sync and reset to page 1 come from there:
   - `name`: text, placeholder "Search by name".
   - `company`: text, placeholder "Company (current or past)".
-  - `sector`: select of the sectors from `GET /sectors`, by slug, with "All sectors" as the empty choice. Add shadcn Select and apply the [usage.md](../engineering/design-system/usage.md#changes-to-shadcn-components) height change.
+  - `sector`: select of the sectors from `GET /sectors`, by slug, with "All sectors" as the empty choice. Uses the shadcn Select added in FE T008.
   - URL keys: `?name=&company=&sector=&page=`.
   - If `GET /sectors` fails, show its error in the red alert with the request ID, above the table.
 - **Empty copy:** "No experts yet." **No match:** "No experts match these filters." with the table's "Clear filters" button.
@@ -45,16 +45,16 @@ RAs, PMs and COs view experts, and search them by name, by current or past emplo
 ## Done when
 
 - [ ] `/experts` lists experts from `GET /experts`, 20 per page, with paging.
-- [ ] The five columns show as described, with "—" for no current role.
-- [ ] Compliance shows a green "Complete" or red "Not complete" badge, always with its word.
-- [ ] Clicking a name opens `/experts/[id]`.
+- [x] The five columns show as described, with "—" for no current role.
+- [x] Compliance shows a green "Complete" or red "Not complete" badge, always with its word.
+- [x] Clicking a name opens `/experts/[id]`.
 - [ ] Typing "joh" in name finds "John Smith", 300 ms after typing stops.
 - [ ] Typing "acme" in company finds an expert with a past role at Acme Motors.
 - [ ] Picking a sector and a name returns only experts matching both.
 - [ ] Reloading `/experts?name=joh&sector=automotive` keeps the filters and fills the fields.
 - [ ] With no experts, the table shows "No experts yet." With no match, it shows "No experts match these filters.", and "Clear filters" clears all three filters.
 - [ ] As Admin, the page shows the server's 403 message in the red alert with the request ID.
-- [ ] `npm run build`, `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
+- [x] `npm run build`, `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
 
 ## Open questions
 
