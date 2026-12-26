@@ -22,7 +22,7 @@ RAs, PMs and COs view experts, and everyone who can see an expert sees the compl
     - **Profile:** email, phone, country, bio, hourly rate. Labels in `text-muted-foreground`.
     - **Sectors:** comma-separated text.
     - **Employment history:** a shadcn Table (`h-row`, header on `bg-subtle`) with Company, Job title, Start, End. End shows "Current" when there's no end date.
-    - **Compliance:** the status badge (green "Complete" or red "Not complete", as in FE T009), the terms signed date, and the conflict check as "Passed" or "Not passed". Each shows "Not recorded" when null. No "Expiring soon" badge: the API has no field for it.
+    - **Compliance:** the status badge (green "Complete" or red "Not complete", as in FE T009), the terms signed date, and the conflict check as "Passed" or "Not passed". Each shows "Not recorded" when null. An amber "Expiring soon" badge shows next to "Complete" when compliance expires within the next 30 days ([PRD 05](../../../../Backend/node/rolodesk-backend/docs/prd/05-daily-job-logs.md)). The API has no flag for it yet, so the frontend works it out from `termsSignedAt` in `src/lib/compliance.ts` (decided by Ahmad on 2026-12-26).
   - **Money:** `hourlyRate` with the currency's decimals from `Intl.NumberFormat`, code after the number, `tabular-nums`: "300.00 EUR", "1500 JPY", "12.345 KWD".
   - **Dates:** like "15 Jan 2026", formatted from the plain API date with no time zone shift.
   - **Loading:** "Loading…". **404 or 400:** "Expert not found." with a link back to Experts. **Other errors** (including Admin's 403): the red alert with the message and request ID.

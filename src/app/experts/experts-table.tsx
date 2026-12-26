@@ -45,7 +45,7 @@ const COLUMNS: ListColumn<ExpertListItem>[] = [
   {
     key: "compliance",
     header: "Compliance",
-    cell: (expert) => <ComplianceBadge status={expert.compliance.status} />,
+    cell: (expert) => <ComplianceBadge compliance={expert.compliance} />,
   },
 ];
 

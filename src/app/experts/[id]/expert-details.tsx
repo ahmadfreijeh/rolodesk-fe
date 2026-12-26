@@ -160,7 +160,7 @@ function ComplianceSection({
   onRecorded: (expert: Expert) => void;
 }) {
   const user = useUser();
-  const { termsSignedAt, conflictCheckPassed, status } = expert.compliance;
+  const { termsSignedAt, conflictCheckPassed } = expert.compliance;
 
   return (
     <Section
@@ -172,7 +172,7 @@ function ComplianceSection({
       }
     >
       <div>
-        <ComplianceBadge status={status} />
+        <ComplianceBadge compliance={expert.compliance} />
       </div>
       <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Terms signed on">

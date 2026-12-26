@@ -24,7 +24,7 @@ RAs, PMs and COs view experts, and search them by name, by current or past emplo
   - **Current role:** "Job title, Company". Several roles on separate lines. "—" when there are none.
   - **Sectors:** comma-separated text, e.g. "Automotive, Energy".
   - **Country.**
-  - **Compliance:** badge from [status.md](../engineering/design-system/status.md): `complete` → green "Complete", `not_complete` → red "Not complete". Add the shared status badge component here. No "Expiring soon" badge: the API has no field for it.
+  - **Compliance:** badge from [status.md](../engineering/design-system/status.md): `complete` → green "Complete", `not_complete` → red "Not complete". Add the shared status badge component here. An amber "Expiring soon" badge shows next to "Complete" when compliance expires within the next 30 days ([PRD 05](../../../../Backend/node/rolodesk-backend/docs/prd/05-daily-job-logs.md)). The API has no flag for it yet, so the frontend works it out from `termsSignedAt` in `src/lib/compliance.ts` (decided by Ahmad on 2026-12-26).
 - **Filters,** using the shared table's filters (FE T008), so the 300 ms debounce, URL sync and reset to page 1 come from there:
   - `name`: text, placeholder "Search by name".
   - `company`: text, placeholder "Company (current or past)".
