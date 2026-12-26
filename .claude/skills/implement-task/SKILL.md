@@ -1,6 +1,6 @@
 ---
 name: implement-task
-description: Build one frontend task from docs/tasks/ (written by plan-task). First asks which task and whether to use a new branch (and its prefix and base) or the current one. Starts only when the task's Open questions say None, every dependency is Done and git is clean, marks it In Progress, builds bottom-up (types, API, hooks, components, page), runs npm run lint and npm run typecheck until clean, ticks the Done when items it verified, and marks it QA. When the user later says QA passed, marks it Done and moves it to docs/tasks/done/.
+description: Build one frontend task from docs/tasks/ (written by plan-task). First asks which task and whether to use a new branch (and its prefix and base) or the current one. Starts only when the task's Open questions say None, every dependency is in QA or Done and git is clean, marks it In Progress, builds bottom-up (types, API, hooks, components, page), runs npm run lint and npm run typecheck until clean, ticks the Done when items it verified, and marks it QA. When the user later says QA passed, marks it Done and moves it to docs/tasks/done/.
 disable-model-invocation: true
 ---
 
@@ -45,12 +45,12 @@ Check all of these. If any fails, **stop, change nothing**, and tell the user wh
 
 1. **Status is To do.** If it's In Progress, ask the user whether to carry on from where it was left. If it's QA or Done, it's already built: stop.
 2. **Open questions says None.** If it lists anything, show the user the questions. They need answers in the task file first.
-3. **Every dependency is Done.** Read each item under Depends on:
+3. **Every dependency is in QA or Done.** QA is enough: it means the work is built, and the user QAs dependent tasks together (decided by Ahmad on 2026-12-26). Only To do or In Progress blocks. Read each item under Depends on:
    - **FE tasks:** check the `Status` line of the task file. Look in `docs/tasks/` and `docs/tasks/done/`.
-   - **Backend tasks:** check the `Status` line in the backend tasks folder. QA isn't enough here. The backend work must be Done, so the endpoints won't change under the frontend.
+   - **Backend tasks:** check the `Status` line in the backend tasks folder.
    - **None (UI only):** nothing to check.
 
-   List any dependency that isn't Done, with its current status.
+   List any dependency that is To do or In Progress, with its current status.
 4. **Git is ready.** The folder is a git repository, and `git status` shows no uncommitted changes. If not, stop and say which. Don't stash, commit or discard anything to get past this: those changes are the user's.
 
 ### 3. Set up the branch
@@ -110,6 +110,7 @@ Tell the user, in a few short bullets:
 - the branch the work is on
 - what was built, layer by layer
 - that lint and typecheck pass
+- which dependencies are still in QA, so they can be QA'd together
 - which Done when items are still unticked, and what to check for each in QA
 - anything outside the task that you noticed but didn't change
 - that you'll move it to Done when they say QA passed
