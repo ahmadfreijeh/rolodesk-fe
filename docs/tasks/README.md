@@ -6,10 +6,13 @@ One file per task, numbered T001, T002 and so on. Each task solves one problem, 
 |---|---|---|---|
 | [T001](done/T001-project-scaffold.md) | Project scaffold | Done | None |
 | [T002](done/T002-design-system-setup.md) | Design system setup | Done | FE T001 |
+| [T003](done/T003-api-client.md) | API client | Done | Backend TASK-008, FE T001 |
+| [T004](done/T004-sign-in-page.md) | Sign-in page | Done | Backend TASK-008, FE T002, FE T003 |
+| [T005](done/T005-require-sign-in.md) | Require sign-in | Done | Backend TASK-009, FE T003, FE T004 |
 
 ## Adding a task
 
-1. Use the next number, for example `T003-short-name.md`.
+1. Use the next number, for example `T006-short-name.md`.
 2. Use the same sections as the others: What, Why, How, Depends on, Done when, Open questions.
 3. Add a row to the table above.
 

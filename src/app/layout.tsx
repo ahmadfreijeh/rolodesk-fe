@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Suspense } from "react";
+// Checked here so the app fails at once when a variable is missing.
+import "@/lib/env";
+import { SessionGate } from "@/components/session-gate";
 import "./globals.css";
 
 const inter = Inter({
@@ -14,7 +18,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        <Suspense fallback={null}>
+          <SessionGate>{children}</SessionGate>
+        </Suspense>
+      </body>
     </html>
   );
 }
