@@ -142,11 +142,37 @@ function Budget({ project }: { project: Project }) {
           <Credits value={callBudgetCredits - creditsUsed} />
         </Field>
       </dl>
+      <BudgetProgress used={creditsUsed} budget={callBudgetCredits} />
       {overBudget && (
         <div>
           <StatusBadge tone="danger">Over budget</StatusBadge>
         </div>
       )}
+    </div>
+  );
+}
+
+/** The bar stops at full; the text shows the real percent, such as 125%. */
+function BudgetProgress({ used, budget }: { used: number; budget: number }) {
+  if (budget <= 0) return null;
+  const percent = Math.round((used / budget) * 100);
+  const filled = Math.min(percent, 100);
+  return (
+    <div className="flex max-w-md items-center gap-3">
+      <div
+        role="progressbar"
+        aria-label="Budget used"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={filled}
+        aria-valuetext={`${percent}% used`}
+        className="h-2 flex-1 overflow-hidden rounded-sm bg-muted"
+      >
+        <div className="h-full bg-neutral" style={{ width: `${filled}%` }} />
+      </div>
+      <span className="text-muted-foreground tabular-nums">
+        {percent}% used
+      </span>
     </div>
   );
 }
