@@ -1,6 +1,6 @@
 # T013: Pipeline actions
 
-- **Status:** To do
+- **Status:** QA
 - **Date:** 2026-12-26
 
 ## What
@@ -27,7 +27,7 @@ An RA adds experts to a project, once each, and moves them forward one stage at 
   - Each result: name, current role ("Job title, Company", as in FE T009, "—" when none), the compliance badge from FE T009, and an "Add" button (`ghost`, `h-control-sm`), disabled while its request runs.
   - An expert already in the pipeline shows "On project" in `text-muted-foreground` instead of "Add".
   - Search and add errors (409, 422 and others) show the server's message in the red alert inside the dialog, with the request ID.
-  - Success: the dialog stays open, the result changes to "On project", toast "Expert added."
+  - Success: the dialog closes, toast "Expert added." (decided by Ahmad on 2026-12-26).
 - **Move forward:**
   - A row button, `ghost`, `h-control-sm`: Sourced → "Move to Screened", Screened → "Move to Proposed", Proposed → "Move to Selected". None on other stages.
   - No confirm. Disabled while its request runs.
@@ -52,17 +52,17 @@ An RA adds experts to a project, once each, and moves them forward one stage at 
 
 ## Done when
 
-- [ ] As an RA on an Open project, the Pipeline tab shows "Add expert" and the row actions. As a PM or CO, none show. On a Closed project nobody sees them, and the tab shows "This project is closed."
-- [ ] In the add dialog, typing "joh" lists matching experts 300 ms after typing stops, with name, current role and compliance badge. It shows "Type a name to search." before typing and "No experts match this name." with no match.
-- [ ] Experts already on the project show "On project". Adding one shows the toast "Expert added.", the row appears at Sourced, and the dialog stays open.
+- [x] As an RA on an Open project, the Pipeline tab shows "Add expert" and the row actions. As a PM or CO, none show. On a Closed project nobody sees them, and the tab shows "This project is closed."
+- [x] In the add dialog, typing "joh" lists matching experts 300 ms after typing stops, with name, current role and compliance badge. It shows "Type a name to search." before typing and "No experts match this name." with no match.
+- [x] Experts already on the project show "On project". Adding one shows the toast "Expert added.", the row appears at Sourced, and the dialog closes.
 - [ ] Adding an expert who works at a restricted company shows the server's message in the red alert in the dialog, with the request ID.
-- [ ] Sourced, Screened and Proposed rows show "Move to Screened", "Move to Proposed" and "Move to Selected". Other stages show no move button.
-- [ ] Clicking "Move to Screened" moves the row and shows the toast "Moved to Screened."
+- [x] Sourced, Screened and Proposed rows show "Move to Screened", "Move to Proposed" and "Move to Selected". Other stages show no move button.
+- [x] Clicking "Move to Screened" moves the row and shows the toast "Moved to Screened."
 - [ ] Proposing an expert whose compliance isn't complete, or who now works at a restricted company, shows the server's message in the red alert above the table, with the request ID, and the row doesn't move.
-- [ ] Every row not Rejected or Withdrawn shows "Reject" and "Withdraw". Saving with an empty reason shows an error under the field and sends nothing.
-- [ ] Rejecting with "Not a fit" closes the dialog, shows the red "Rejected" badge and the reason in the row, and the toast "Expert rejected." Withdrawing shows the gray "Withdrawn" badge and the toast "Expert withdrawn."
-- [ ] No palette colours, `dark:` classes or `any`.
-- [ ] `npm run build`, `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
+- [x] Every row not Rejected or Withdrawn shows "Reject" and "Withdraw". Saving with an empty reason shows an error under the field and sends nothing.
+- [x] Rejecting with "Not a fit" closes the dialog, shows the red "Rejected" badge and the reason in the row, and the toast "Expert rejected." Withdrawing shows the gray "Withdrawn" badge and the toast "Expert withdrawn."
+- [x] No palette colours, `dark:` classes or `any`.
+- [x] `npm run build`, `npm run lint`, `npm run typecheck` and `npm run format:check` pass.
 
 ## Open questions
 
