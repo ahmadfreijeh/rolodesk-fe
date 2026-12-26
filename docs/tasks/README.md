@@ -14,10 +14,13 @@ One file per task, numbered T001, T002 and so on. Each task solves one problem, 
 | [T008](T008-shared-list-table.md) | Shared list table | QA | FE T002, FE T003 |
 | [T009](T009-experts-list-search.md) | Experts list and search | QA | Backend TASK-016, Backend TASK-013, FE T006, FE T008 |
 | [T010](T010-expert-details-compliance.md) | Expert details and record compliance | QA | Backend TASK-014, Backend TASK-015, FE T005, FE T009 |
+| [T011](T011-projects-list.md) | Projects list | To do | Backend TASK-019, Backend TASK-026, FE T006, FE T008 |
+| [T012](T012-project-page.md) | Project page | To do | Backend TASK-019, Backend TASK-021, Backend TASK-026, FE T005, FE T006, FE T011 |
+| [T013](T013-pipeline-actions.md) | Pipeline actions | To do | Backend TASK-016, Backend TASK-021, Backend TASK-022, FE T009, FE T010, FE T012 |
 
 ## Adding a task
 
-1. Use the next number, for example `T011-short-name.md`.
+1. Use the next number, for example `T014-short-name.md`.
 2. Use the same sections as the others: What, Why, How, Depends on, Done when, Open questions.
 3. Add a row to the table above.
 
